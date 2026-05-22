@@ -1,0 +1,137 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Title -->
+    <div class="row">
+        <div class="col-12">
+
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-songs' %}">Songs</a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Edit Song
+                        </li>
+
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Edit Song</h4>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="row">
+        <div class="col-lg-8">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <form method="POST" id="edit-song-form" enctype="multipart/form-data" novalidate>
+
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    {{ field.label }}
+                                </label>
+
+                                {% if field.name == "image" and form.instance.image %}
+                                    <div class="mb-2">
+                                        <img src="{{ form.instance.image.url }}" width="120" style="border-radius:6px;">
+                                    </div>
+                                    <input type="hidden" id="existing_image" value="{{ form.instance.image.url }}">
+                                {% endif %}
+
+                                {% if field.name == "file" and form.instance.file %}
+                                    <div class="mb-2">
+                                        <audio controls style="margin-top:5px;">
+                                            <source src="{{ form.instance.file.url }}" type="audio/mpeg">
+                                            Your browser does not support audio.
+                                        </audio>
+                                    </div>
+                                    <input type="hidden" id="existing_file" value="{{ form.instance.file.url }}">
+                                {% endif %}
+
+                                {{ field }}
+
+                                {% if field.errors %}
+                                    <div class="text-danger small">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                                {% if field.help_text %}
+                                    <small class="text-muted">
+                                        {{ field.help_text }}
+                                    </small>
+                                {% endif %}
+
+                            </div>
+                        {% endfor %}
+
+
+                        <!-- Existing Image -->
+
+                        <!-- {% if song_details.image %}
+                        <div class="mb-3">
+
+                            <label class="form-label">Current Image</label><br>
+
+                            <img src="/media/{{ song_details.image }}" width="120" style="border-radius:8px">
+
+                        </div>
+                        {% endif %} -->
+
+
+                        <button type="submit" class="btn btn-success">
+
+                            <i class="mdi mdi-content-save me-1"></i>
+                            Update Song
+
+                        </button>
+
+                        <a href="{% url 'admin-songs' %}" class="btn btn-light ms-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'assets/admin/js/songs/edit.js' %}"></script>
+
+{% endblock js %}

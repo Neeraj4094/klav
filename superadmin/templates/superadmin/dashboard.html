@@ -1,0 +1,350 @@
+{% extends "master.html" %}
+{% load static %}
+{% load custom_tags %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <!-- Page Title -->
+  <div class="row">
+    <div class="col-12">
+      <div class="page-title-box">
+        <div class="page-title-right">
+          <ol class="breadcrumb m-0">
+            <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+          </ol>
+        </div>
+        <h4 class="page-title">KLAV</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat Widgets Row -->
+  <div class="row g-3 mb-4">
+
+    <!-- Fans -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-users' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap bg-primary bg-opacity-10 rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;">
+              <i class="mdi mdi-account-multiple text-primary fs-3"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3 fs-3">{{ total_users }}</h4>
+              <p class="mb-0 text-muted">Fans</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Artists -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-artists' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(111,66,193,.12);">
+              <i class="mdi mdi-account-music fs-3" style="color:#6f42c1;"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_artists }}</h4>
+              <p class="mb-0 text-muted">Artists</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Songs -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-songs' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(25,135,84,.12);">
+              <i class="mdi mdi-music-note-plus fs-3 text-success"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_songs }}</h4>
+              <p class="mb-0 text-muted">Songs</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Shows -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-artist_shows' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(255,145,0,.12);">
+              <i class="mdi mdi-ticket fs-3" style="color:#fd7e14;"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_shows }}</h4>
+              <p class="mb-0 text-muted">Shows</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Links -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-artist_links' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(13,202,240,.12);">
+              <i class="mdi mdi-web fs-3 text-info"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_links }}</h4>
+              <p class="mb-0 text-muted">Links</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Merch -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-artist_merch' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(220,53,69,.12);">
+              <i class="mdi mdi-shopping fs-3 text-danger"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_merch }}</h4>
+              <p class="mb-0 text-muted">Merch</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Giveaways -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-giveaway' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(214,51,132,.12);">
+              <i class="mdi mdi-gift fs-3" style="color:#d63384;"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_giveaways }}</h4>
+              <p class="mb-0 text-muted">Giveaways</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Videos -->
+    <div class="col-xl-3 col-md-4 col-sm-6">
+      <a href="{% url 'admin-video' %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3 p-3">
+            <div class="stat-icon-wrap rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:rgba(102,16,242,.12);">
+              <i class="mdi mdi-video fs-3" style="color:#6610f2;"></i>
+            </div>
+            <div>
+              <h4 class="mb-0 fw-semibold fs-3">{{ total_video }}</h4>
+              <p class="mb-0 text-muted">Videos</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+  <!-- end stat widgets -->
+
+  <!-- Token Summary Banner -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-3">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:42px;height:42px;background:rgba(83,74,183,.12);">
+                <i class="mdi mdi-lightning-bolt fs-3" style="color:#534AB7;"></i>
+              </div>
+              <div>
+                <h5 class="mb-0 fw-semibold fs-4">{{ total_messages|default:"0" }}</h5>
+                <p class="mb-0 text-muted">Token Messages</p>
+              </div>
+            </div>
+            <div class="vr d-none d-sm-block" style="opacity:.15;"></div>
+            <div>
+              <p class="mb-0 small text-muted">Input Tokens</p>
+              <h6 class="mb-0 fw-semibold fs-5 text-primary">{{ token_summary.total_input|default:"0" }}</h6>
+            </div>
+            <div class="vr d-none d-sm-block" style="opacity:.15;"></div>
+            <div>
+              <p class="mb-0 small text-muted">Output Tokens</p>
+              <h6 class="mb-0 fw-semibold fs-5 text-success">{{ token_summary.total_output|default:"0" }}</h6>
+            </div>
+            <div class="vr d-none d-sm-block" style="opacity:.15;"></div>
+            <div>
+              <p class="mb-0 small text-muted">Total Tokens</p>
+              <h6 class="mb-0 fw-semibold fs-5">{{ token_summary.total_tokens|default:"0" }}</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Token Usage Chart -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-3 p-md-4">
+
+          <!-- Chart Header -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <h5 class="mb-1 fw-semibold fs-3">Token Usage</h5>
+              <p class="mb-0 text-muted small">Input &amp; output tokens over time</p>
+            </div>
+            <!-- Period Toggle -->
+            <div class="btn-group" role="group" id="periodBtnGroup">
+              <button type="button" class="btn btn-sm btn-outline-primary active" data-period="daily">Daily</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-period="weekly">Weekly</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-period="monthly">Monthly</button>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="d-flex gap-3 mb-3">
+            <span class="d-flex align-items-center gap-1 small text-muted">
+              <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#0d6efd;"></span> Input
+            </span>
+            <span class="d-flex align-items-center gap-1 small text-muted">
+              <span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#198754;"></span> Output
+            </span>
+          </div>
+
+          <!-- Chart Canvas -->
+          <div style="position:relative;height:300px;">
+            <canvas id="tokenChart"></canvas>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end token chart -->
+
+</div>
+{% endblock content %}
+
+
+{% block js %}
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<script>
+(function () {
+  const RAW = {{ chart_data|safe }};
+
+  const inputColor  = '#0d6efd';
+  const outputColor = '#198754';
+  const gridColor   = 'rgba(0,0,0,0.06)';
+
+  function buildDatasets(period) {
+    const d = RAW[period];
+    return {
+      labels: d.labels,
+      datasets: [
+        {
+          label: 'Input Tokens',
+          data: d.input,
+          backgroundColor: 'rgba(13,110,253,0.12)',
+          borderColor: inputColor,
+          borderWidth: 2,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          tension: 0.4,
+          fill: true,
+        },
+        {
+          label: 'Output Tokens',
+          data: d.output,
+          backgroundColor: 'rgba(25,135,84,0.10)',
+          borderColor: outputColor,
+          borderWidth: 2,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          tension: 0.4,
+          fill: true,
+        },
+      ]
+    };
+  }
+
+  const ctx = document.getElementById('tokenChart').getContext('2d');
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: buildDatasets('daily'),
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#fff',
+          titleColor: '#333',
+          bodyColor: '#555',
+          borderColor: 'rgba(0,0,0,0.1)',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(ctx) {
+              return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString();
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: gridColor },
+          ticks: { color: '#888', font: { size: 11 } }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: gridColor },
+          ticks: {
+            color: '#888',
+            font: { size: 11 },
+            callback: function(v) {
+              if (v >= 1000000) return (v / 1000000).toFixed(1) + 'M';
+              if (v >= 1000) return (v / 1000).toFixed(1) + 'K';
+              return v;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // Period toggle
+  document.querySelectorAll('#periodBtnGroup [data-period]').forEach(function(btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#periodBtnGroup [data-period]').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      const newData = buildDatasets(btn.dataset.period);
+      chart.data.labels = newData.labels;
+      chart.data.datasets[0].data = newData.datasets[0].data;
+      chart.data.datasets[1].data = newData.datasets[1].data;
+      chart.update('active');
+    });
+  });
+})();
+</script>
+{% endblock js %}

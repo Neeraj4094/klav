@@ -1,0 +1,92 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+   <div class="row">
+      <div class="col-12">
+         <div class="page-title-box">
+            <div class="page-title-right">
+               <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item">
+                     <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                  </li>
+                  <li class="breadcrumb-item">
+                     <a href="{% url 'admin-artist_links' %}">Links</a>
+                  </li>
+                  <li class="breadcrumb-item active">
+                     Add Link
+                  </li>
+               </ol>
+            </div>
+            <h4 class="page-title">Add Link</h4>
+         </div>
+      </div>
+   </div>
+
+   <div class="row">
+      <div class="col-lg-8">
+         <div class="card">
+            <div class="card-body">
+
+               <form method="POST" id="create-artist-link-form" novalidate>
+                  {% csrf_token %}
+
+                  {% if form.non_field_errors %}
+                  <div class="alert alert-danger">
+                     <ul class="mb-0">
+                        {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                     </ul>
+                  </div>
+                  {% endif %}
+
+                  {% for field in form %}
+                  <div class="mb-3">
+
+                     <label class="form-label">
+                        {{ field.label }}
+                     </label>
+
+                     {{ field }}
+
+                     {% if field.errors %}
+                     <div class="text-danger small">
+                        {{ field.errors }}
+                     </div>
+                     {% endif %}
+
+                     {% if field.help_text %}
+                     <small class="text-muted">
+                        {{ field.help_text }}
+                     </small>
+                     {% endif %}
+
+                  </div>
+                  {% endfor %}
+
+                  <button type="submit" class="btn btn-primary">
+                     <i class="mdi mdi-content-save me-1"></i>
+                     Create Link
+                  </button>
+
+                  <a href="{% url 'admin-artist_links' %}" class="btn btn-light ms-2">
+                     Cancel
+                  </a>
+
+               </form>
+
+            </div>
+         </div>
+      </div>
+   </div>
+
+</div>
+
+{% endblock content %}
+{% block js %}
+<script src="{% static 'assets/admin/js/artist_links/create.js' %}"></script>
+{% endblock js %}

@@ -1,0 +1,130 @@
+{% extends "master.html" %}
+{% load static %}
+{% load custom_tags %}
+
+{% block css %}
+<style>
+    table.for-quiz-tbls .multi-account-name {
+        border: none;
+    }
+
+    table.for-quiz-tbls .inr-pic {
+        padding: 0 !important;
+    }
+
+    table.for-quiz-tbls {
+        border: 1px solid #eee;
+        border-collapse: collapse;
+        border-radius: 10px;
+    }
+
+    table.for-quiz-tbls td {
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 15px;
+        vertical-align: text-top;
+    }
+
+    section.main-quiz-control .inr-quiz-control {
+        max-width: 1400px;
+        margin: 0 auto;
+        border-radius: 15px;
+    }
+
+    section.main-quiz-control.explanation {
+        padding: 20px;
+    }
+
+    section.main-quiz-control .main-quiz-back.mcq-exp {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .artist-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+</style>
+{% endblock css %}
+
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <section class="main-quiz-control explanation">
+        <div class="inr-quiz-control question">
+            <div class="main-quiz-back mcq-exp">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box">
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="{% url 'admin-dashboard' %}">Dashboard</a></li>
+                                    <li class="breadcrumb-item active"><a href="{% url 'admin-artist-personal-info' %}">Artists Personal Details</a></li>
+                                    <li class="breadcrumb-item active">Personal Details</li>
+                                </ol>
+                            </div>
+                            <h4 class="page-title">Personal Details</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card">
+
+                            <div class="card-body">
+
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <strong>Name :</strong>
+                                    </div>
+                                    <div class="col-md-8">
+                                        {{ personal_detail.artist.name }}
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <strong>personal Info :</strong>
+                                    </div>
+                                    <div class="col-md-8">
+                                        {{ personal_detail.details|linebreaks }}
+                                    </div>
+                                </div>
+
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <strong>Last Updated :</strong>
+                                    </div>
+                                    <div class="col-md-8">
+                                        {{ personal_detail.updated_at|date:"d/m/Y, H:i:s" }}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'assets/quiz/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/toastr/toastr.min.js' %}"></script>
+{% endblock js %}

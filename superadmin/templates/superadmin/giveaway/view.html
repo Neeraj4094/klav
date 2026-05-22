@@ -1,0 +1,122 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-giveaway' %}">
+                                Giveaways
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Giveaway Details
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Giveaway Details</h4>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ giveaway.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Title :</strong></div>
+                        <div class="col-md-9">
+                            {{ giveaway.title|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Description :</strong></div>
+                        <div class="col-md-9">
+                            <div class="description-box">
+                                {{ giveaway.description|default:"-" }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Image :</strong></div>
+                        <div class="col-md-9">
+                            {% if giveaway.image %}
+                                <img src="{{ giveaway.image.url }}" width="150" class="img-thumbnail">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>URL :</strong></div>
+                        <div class="col-md-9">
+                            {% if giveaway.url %}
+                                <a href="{{ giveaway.url }}" target="_blank" class="badge bg-success">
+                                    Visit
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Expiry Date -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Expiry Date :</strong></div>
+                        <div class="col-md-9">
+                            {{ giveaway.expiry_date }}
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ giveaway.created_at|date:"d/m/Y, H:i:s"}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

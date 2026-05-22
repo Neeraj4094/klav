@@ -1,0 +1,169 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+<style>
+    
+
+    .shows-image {
+        max-height: 150px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-artist_shows' %}">
+                                Shows
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Show Details
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Show Details</h4>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Venue -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Venue :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.venue|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- City -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>City :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.city|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Country :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.country|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Event Date -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Event Date :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.event_date|date:"d M Y"|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Status :</strong></div>
+                        <div class="col-md-9">
+
+                            {% if artist_shows_details.current_status == "touring" %}
+                                <span class="badge bg-success">Touring</span>
+
+                            {% elif artist_shows_details.current_status == "cancelled" %}
+                                <span class="badge bg-danger">Cancelled</span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ artist_shows_details.current_status }}
+                                </span>
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    <!-- Ticket URL -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Ticket URL :</strong></div>
+                        <div class="col-md-9">
+
+                            {% if artist_shows_details.ticket_url %}
+                                {{artist_shows_details.ticket_url}}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Image :</strong></div>
+                        <div class="col-md-9">
+                            {% if artist_shows_details.image %}
+                                <img src="{{ artist_shows_details.image.url }}" class="shows-image">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Description :</strong></div>
+                        <div class="col-md-9">
+                            <div class="description-box">
+                                {{ artist_shows_details.description|default:"-"|linebreaksbr}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_shows_details.created_at|date:"d/m/Y, H:i:s" }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

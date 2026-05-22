@@ -1,0 +1,54 @@
+:root {
+    --ct-primary-rgb: 10, 1, 46, 1;
+    --ct-primary: black;
+    --ct-btn-bg:black !important;
+    --ct-dark-rgb:10, 1, 46, 1;
+    --ct-link-hover-color:black !important;
+    --ct-topbar-item-hover-color:black!important;
+
+    /* link color  */
+    --ct-link-color-rgb:10, 1, 46, 1;
+    --ct-link-hover-color-rgb: black;
+
+    --ct-menu-item-color:#967A5E !important;
+
+
+}
+
+
+html[data-bs-theme=light]{
+    --ct-menu-bg:black !important;
+}
+.btn-primary, .btn-info{
+    --ct-btn-bg:black ;
+    --ct-btn-border-color:black;
+    --ct-btn-hover-bg:black;
+
+    --ct-btn-hover-border-color: black;
+    --ct-btn-active-bg:black;
+}
+
+.nav-pills{
+    --ct-nav-pills-link-active-bg: black!important;
+}
+
+.active>.page-link, .page-link.active{
+    --ct-pagination-active-bg:black !important;
+    --ct-pagination-active-border-color:black !important;
+}
+.paginate_button:hover, .paginate_button:active{
+    background: transparent !important;
+    border-color:transparent !important;
+    box-shadow:none !important;    
+}
+
+.form-check-input:checked{
+    background-color: black !important;
+    border-color: black !important;
+}
+
+
+.logo-lg img{
+    width:83px !important;
+    height:72px !important;
+}

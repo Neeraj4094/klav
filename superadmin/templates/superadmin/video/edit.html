@@ -1,0 +1,200 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-video' %}">Videos</a>
+                        </li>
+                        <li class="breadcrumb-item active">Edit Video</li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Edit Video</h4>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+
+                    <form method="POST" id="edit-video-form" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        <!-- NORMAL FIELDS (exclude url, video_file, video_type, thumbnail) -->
+                        {% for field in form %}
+                            {% if field.name != "url" and field.name != "video_file" and field.name != "video_type" and field.name != "thumbnail" %}
+                            <div class="mb-3">
+                                <label class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}
+                                <div class="text-danger small">{{ field.errors }}</div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+
+                        <!-- THUMBNAIL FIELD -->
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.thumbnail.label }}</label>
+
+                            {% if form.instance.thumbnail %}
+                            <div class="mb-2">
+                                <p class="text-muted small mb-1">Current Thumbnail:</p>
+                                <img src="{{ form.instance.thumbnail.url }}"
+                                    alt="Current Thumbnail"
+                                    class="img-thumbnail"
+                                    style="max-height: 150px; max-width: 250px; object-fit: cover;">
+                            </div>
+                            {% endif %}
+
+                            {{ form.thumbnail }}
+                            {% if form.thumbnail.errors %}
+                            <div class="text-danger small">{{ form.thumbnail.errors }}</div>
+                            {% endif %}
+                            {% if form.instance.thumbnail %}
+                            <div class="form-text text-muted">Upload a new image to replace the current thumbnail.</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- VIDEO TYPE (RADIO BUTTONS) -->
+                        <div class="mb-3">
+                            <label class="form-label d-block">{{ form.video_type.label }}</label>
+                            {% for radio in form.video_type %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                            {% if form.video_type.errors %}
+                            <div class="text-danger small">{{ form.video_type.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- URL FIELD -->
+                        <div class="mb-3" id="url_field">
+                            <label class="form-label">Video URL</label>
+
+                            {% if form.instance.url %}
+                            <div class="mb-2">
+                                <p class="text-muted small mb-1">Current URL:</p>
+                                <a href="{{ form.instance.url }}" target="_blank" class="text-primary small text-break">
+                                    <i class="mdi mdi-link-variant me-1"></i>{{ form.instance.url }}
+                                </a>
+                            </div>
+                            {% endif %}
+
+                            {{ form.url }}
+                            {% if form.url.errors %}
+                            <div class="text-danger small">{{ form.url.errors }}</div>
+                            {% endif %}
+                            {% if form.instance.url %}
+                            <div class="form-text text-muted">Enter a new URL to replace the current one.</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- FILE FIELD -->
+                        <div class="mb-3" id="file_field">
+                            <label class="form-label">Upload Video</label>
+
+                            {% if form.instance.video_file %}
+                             <div class="mb-2">
+                                <p class="text-muted small mb-1">Current Video:</p>
+                                <video controls style="max-width: 100%; max-height: 280px; border-radius: 6px;">
+                                    <source src="{{ form.instance.video_file.url }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                            {% endif %}
+
+                            {{ form.video_file }}
+                            {% if form.video_file.errors %}
+                            <div class="text-danger small">{{ form.video_file.errors }}</div>
+                            {% endif %}
+                            {% if form.instance.video_file %}
+                            <div class="form-text text-muted">Upload a new file to replace the current video.</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="mdi mdi-content-save me-1"></i>
+                            Update Video
+                        </button>
+
+                        <a href="{% url 'admin-video' %}" class="btn btn-light ms-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'assets/admin/js/video/edit.js' %}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const urlField = document.getElementById("url_field");
+    const fileField = document.getElementById("file_field");
+    const radios = document.querySelectorAll("input[name='video_type']");
+
+    function toggleFields() {
+        const selected = document.querySelector("input[name='video_type']:checked");
+
+        if (!selected) {
+            urlField.style.display = "none";
+            fileField.style.display = "none";
+            return;
+        }
+
+        if (selected.value === "url") {
+            urlField.style.display = "block";
+            fileField.style.display = "none";
+            document.getElementById("id_video_file").value = "";
+        } else {
+            urlField.style.display = "none";
+            fileField.style.display = "block";
+            document.getElementById("id_url").value = "";
+        }
+    }
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", toggleFields);
+    });
+
+    toggleFields();
+});
+</script>
+{% endblock %}
+
+ 

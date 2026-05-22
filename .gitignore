@@ -1,0 +1,8 @@
+__pycache__
+logs/
+media/
+chroma_store/
+*.sqlite3
+*.bin
+core/prompts/personal_details.txt
+.env

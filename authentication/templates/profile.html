@@ -1,0 +1,209 @@
+{% extends "master.html" %}
+{% load static %}
+{% load tz %}
+{% block content %}
+    <div class="container-fluid">
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Profile</li>
+                        </ol>
+                    </div>
+                    <h4 class="page-title">Profile</h4>
+                </div>
+            </div>
+        </div>
+        <!-- end page title -->
+
+        <div class="row">
+            <!-- Left Card: Profile Summary -->
+            <div class="col-xl-4 col-lg-5">
+                <div class="card text-center">
+                    <div class="card-body">
+                        {% if user.image %}
+                            <img src="{{ user.image.url }}" id="sideProfileImage"
+                                 class="rounded-circle avatar-lg img-thumbnail" alt="profile-image">
+                        {% else %}
+                            <img src="{% static 'assets/theme/images/users/avatar-1.jpg' %}" id="sideProfileImage"
+                                 class="rounded-circle avatar-lg img-thumbnail" alt="profile-image">
+                        {% endif %}
+
+                        <h4 class="mb-0 mt-2">{{ user.username }}</h4>
+                        <p class="text-muted font-14">Admin</p>
+
+                        <div class="text-start mt-3">
+                            <p class="text-muted mb-2 font-13">
+                                <strong>Full Name :</strong>
+                                <span class="ms-2">{{ user.get_full_name|default:"-" }}</span>
+                            </p>
+                            <p class="text-muted mb-2 font-13">
+                                <strong>User Name :</strong>
+                                <span class="ms-2">{{ user.username }}</span>
+                            </p>
+                            <p class="text-muted mb-2 font-13">
+                                <strong>Email :</strong>
+                                <span class="ms-2">{{ user.email }}</span>
+                            </p>
+                            <p class="text-muted mb-2 font-13">
+                                <strong>Phone :</strong>
+                                <span class="ms-2">{{ user.phone|default:"-" }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end col -->
+
+            <!-- Right Card: Tabs -->
+            <div class="col-xl-8 col-lg-7">
+                <div class="card">
+                    <div class="card-body">
+                        <ul class="nav nav-pills bg-nav-pills nav-justified mb-3" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a href="#update_info" data-bs-toggle="tab"
+                                   class="nav-link rounded-0 active" role="tab">
+                                    Update Info
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a href="#update_password" data-bs-toggle="tab"
+                                   class="nav-link rounded-0" role="tab">
+                                    Update Password
+                                </a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+
+                            <!-- Update Info Tab -->
+                            <div class="tab-pane active show" id="update_info" role="tabpanel">
+                                <h5 class="mb-3 text-uppercase bg-light p-2">
+                                    <i class="mdi mdi-account-circle me-1"></i> Update Info
+                                </h5>
+                                <form method="POST" enctype="multipart/form-data" id="update-info-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="type" value="update_info" />
+
+                                    <div class="row">
+
+                                        <!-- Full Name -->
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="name" class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" id="name"
+                                                       name="name" placeholder="Enter full name"
+                                                       value="{{ user.get_full_name }}">
+                                            </div>
+                                        </div>
+
+                                        <!-- Phone -->
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="phone" class="form-label">Phone Number</label>
+                                                <input type="text" class="form-control" id="phone"
+                                                       name="phone" placeholder="Enter phone number"
+                                                       value="{{ user.phone|default:'' }}">
+                                            </div>
+                                        </div>
+
+                                        <!-- Profile Picture -->
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="image" class="form-label">Profile Picture</label>
+                                                <div class="mb-2">
+                                                    {% if user.image %}
+                                                        <img src="{{ user.image.url }}"
+                                                             id="imagePreview" class="rounded-circle"
+                                                             width="60" height="60" style="object-fit: cover;">
+                                                    {% else %}
+                                                        <img src="{% static 'assets/theme/images/users/avatar-1.jpg' %}"
+                                                             id="imagePreview" class="rounded-circle"
+                                                             width="60" height="60" style="object-fit: cover;">
+                                                    {% endif %}
+                                                </div>
+                                                <input type="file" class="form-control" id="image"
+                                                       name="image" accept="image/*">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Submit -->
+                                    <div class="row">
+                                        <div class="col-10">
+                                            <button type="submit" class="btn btn-primary">Update Info</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Update Password Tab -->
+                            <div class="tab-pane" id="update_password" role="tabpanel">
+                                <h5 class="mb-3 text-uppercase bg-light p-2">
+                                    <i class="mdi mdi-security me-1"></i> Update Password
+                                </h5>
+                                <form method="POST" id="update-password-form">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="type" value="update_password" />
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="current_password" class="form-label">Current Password</label>
+                                                <input type="password" class="form-control"
+                                                       id="current_password" name="current_password"
+                                                       placeholder="Enter Current Password" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">New Password</label>
+                                                <input type="password" class="form-control"
+                                                       id="password" name="password"
+                                                       placeholder="Enter New Password" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="confirm_password" class="form-label">Confirm Password</label>
+                                                <input type="password" class="form-control"
+                                                       id="confirm_password" name="confirm_password"
+                                                       placeholder="Enter Confirm Password" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="justify-content-end row">
+                                        <div class="col-10">
+                                            <button type="submit" class="btn btn-primary" id="updatePasswordBtn">
+                                                Update Password
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                        <!-- end tab-content -->
+                    </div>
+                </div>
+            </div>
+            <!-- end col -->
+        </div>
+        <!-- end row -->
+    </div>
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'assets/theme/js/profile.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/jquery-mask/jquery.mask.min.js' %}"></script>
+{% endblock js %}

@@ -1,0 +1,164 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+<style>
+    .merch-image {
+        max-height: 200px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+
+    .badge-stock {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    .in-stock {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .out-stock {
+        background-color: #dc3545;
+        color: #fff;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- PAGE TITLE -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-artist_merch' %}">
+                                Merch
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Merch Details
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Merch Details</h4>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_merch_details.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Title :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_merch_details.title|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>URL :</strong></div>
+                        <div class="col-md-9">
+                            <a href="{{ artist_merch_details.url }}" target="_blank">
+                                {{ artist_merch_details.url }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Image :</strong></div>
+                        <div class="col-md-9">
+                            {% if artist_merch_details.image %}
+                                <img src="{{ artist_merch_details.image.url }}" class="merch-image">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Price :</strong></div>
+                        <div class="col-md-9">
+                            {% if artist_merch_details.price %}
+                                ₹ {{ artist_merch_details.price }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Stock :</strong></div>
+                        <div class="col-md-9">
+                            {% if artist_merch_details.in_stock %}
+                                <span class="badge-stock in-stock">In Stock</span>
+                            {% else %}
+                                <span class="badge-stock out-stock">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Description :</strong></div>
+                        <div class="col-md-9">
+                            <div class="description-box">
+                                {{ artist_merch_details.description|default:"-" }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_merch_details.created_at}}
+                        </div>
+                    </div>
+
+                    <!-- Updated -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Updated At :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_merch_details.updated_at|date:"d/m/Y, H:i:s"}}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,97 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-artist_links' %}">
+                                Links
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Link Details
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Link Details</h4>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_links_details.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Platform -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Platform :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_links_details.platform|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Url -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Url :</strong></div>
+                        <div class="col-md-9">
+                            <a href="{{ artist_links_details.url|default:"-" }}" target="_blank" class="badge bg-success">Visit</a>
+                        </div>
+                    </div>
+
+                    <!-- label -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Label :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_links_details.label|default:"-" }}
+                        </div>
+                    </div>
+
+                    
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ artist_links_details.created_at|date:"d/m/Y, H:i:s" }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

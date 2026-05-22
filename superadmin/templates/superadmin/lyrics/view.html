@@ -1,0 +1,81 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-lyrics' %}">Lyrics</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            Lyrics Details
+                        </li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Lyrics Details</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Song -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Song :</strong></div>
+                        <div class="col-md-9">
+                            {{ lyrics_details.song.title|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ lyrics_details.song.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Language -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Language :</strong></div>
+                        <div class="col-md-9">
+                            {{ lyrics_details.language|upper }}
+                        </div>
+                    </div>
+
+                    <!-- Lyrics -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Lyrics :</strong></div>
+                        <div class="col-md-9">
+                            <div class="lyrics-box">
+                                {{ lyrics_details.content }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ lyrics_details.created_at|date:"d/m/Y, H:i:s" }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

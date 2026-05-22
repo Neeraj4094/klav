@@ -1,0 +1,98 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-giveaway' %}">Giveaways</a>
+                        </li>
+                        <li class="breadcrumb-item active">Edit Giveaway</li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Edit Giveaway</h4>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+
+                    <form method="POST" id="edit-giveaway-form" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                {% for error in form.non_field_errors %}
+                                <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+
+                        {% for field in form %}
+                        <div class="mb-3">
+
+                            <label class="form-label">{{ field.label }}</label>
+
+                            {% if field.name == "image" and form.instance.image %}
+                            <div class="mb-2">
+                                <img src="{{ form.instance.image.url }}"
+                                     alt="Current Giveaway Image"
+                                     class="img-thumbnail"
+                                     style="max-height: 150px; max-width: 250px; object-fit: cover;">
+                            </div>
+                            <input type="hidden" id="existing_image" value="{{ form.instance.image.url }}">
+                            {% endif %}
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                            <div class="text-danger small">{{ field.errors }}</div>
+                            {% endif %}
+
+                            {% if field.help_text %}
+                            <small class="text-muted">{{ field.help_text }}</small>
+                            {% endif %}
+
+                        </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="mdi mdi-content-save me-1"></i>
+                            Update Giveaway
+                        </button>
+
+                        <a href="{% url 'admin-giveaway' %}" class="btn btn-light ms-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}
+{% block js %}
+<script src="{% static 'assets/admin/js/giveaway/edit.js' %}"></script>
+{% endblock js %}

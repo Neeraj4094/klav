@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>OTP Verification – Klav Music</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="margin:0; padding:0; font-family:'Source Sans Pro', Arial, sans-serif; background-color:#f5f5f5;">
+  <table align="center" border="0" cellpadding="0" cellspacing="0" width="672"
+    style="border-collapse:collapse; background-color:#ffffff; font-family:'Source Sans Pro', Arial, sans-serif; margin:40px auto;">
+
+    <!-- Header -->
+    <tr>
+      <td align="center" bgcolor="black" style="padding:20px 0;">
+        <img src="{{app_url}}/static/assets/images/klav_logo.png"
+             alt="Klav Music Logo" style="display:block; max-width:160px;">
+      </td>
+    </tr>
+
+    <!-- Body -->
+    <tr>
+      <td align="left" style="padding:35px 30px;">
+        <h1 style="font-size:22px; font-weight:700; margin:0 0 15px 0; color:#111827;">
+          Hello {{ name|capfirst }},
+        </h1>
+
+        <p style="font-size:18px; color:#333333; margin:0 0 20px 0; line-height:1.6;">
+          Please use the One-Time Password (OTP) below to verify your identity and continue securely with Klav Music.
+        </p>
+
+        <!-- OTP Box -->
+        <table border="0" cellpadding="0" cellspacing="0" align="center"
+          style="margin:30px auto; background-color:black; border-radius:10px;">
+          <tr>
+            <td align="center"
+              style="padding:18px 40px; color:#ffffff; font-size:30px; font-weight:700; letter-spacing:6px;">
+              {{ otp }}
+            </td>
+          </tr>
+        </table>
+
+        <p style="font-size:16px; color:#6b7280; margin:20px 0 25px 0;">
+          This OTP is valid for <strong>10 minute</strong>.  
+          If you did not request this code, please ignore this email.
+        </p>
+
+        <p style="font-size:18px; margin:20px 0 0 0; color:#333;">
+          Regards,<br>
+          <strong>Team Klav Music</strong>
+        </p>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td align="center" bgcolor="black" style="padding:30px 20px; color:#ffffff;">
+        <img src="{% static 'assets/images/klav_logo.png' %}"
+             alt="Footer Logo" style="display:block; max-width:100px; margin-bottom:20px;">
+
+        <!-- Social Icons -->
+        <table border="0" cellpadding="0" cellspacing="0" align="center" style="margin-bottom:15px;">
+          <tr>
+            <td style="padding:0 10px;">
+              <a href="#"><img src="{{app_url}}/static/assets/images/facebook.svg" alt="Facebook" style="width:28px;"></a>
+            </td>
+            <td style="padding:0 10px;">
+              <a href="#"><img src="{{app_url}}/static/assets/images/twitter.svg" alt="Twitter" style="width:28px;"></a>
+            </td>
+            <td style="padding:0 10px;">
+              <a href="#"><img src="{{app_url}}/static/assets/images/linkedin.svg" alt="LinkedIn" style="width:28px;"></a>
+            </td>
+            <td style="padding:0 10px;">
+              <a href="#"><img src="{{app_url}}/static/assets/images/instagram.svg" alt="Instagram" style="width:28px;"></a>
+            </td>
+          </tr>
+        </table>
+
+        <p style="font-size:12px; margin:0 0 13px 0; padding:0 80px; line-height:18px;">
+          You received this email because you attempted to verify your account on Klav Music.
+          Please review our
+          <a href="{{frontend_url}}/terms-condition" style="color:#DBAC37; text-decoration:underline;">Terms & Conditions</a>
+          and
+          <a href="{{frontend_url}}/privacy-policy" style="color:#DBAC37; text-decoration:underline;">Privacy Policy</a>.
+        </p>
+
+        <p style="font-size:12px; margin:0; font-weight:600;">
+          &copy; {{ current_year }} Klav Music. All rights reserved.
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'admin-video' %}">
+                                Videos
+                            </a>
+                        </li>
+
+                        <li class="breadcrumb-item active">
+                            Video Details
+                        </li>
+                    </ol>
+                </div>
+
+                <h4 class="page-title">Video Details</h4>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+
+            <div class="card">
+                <div class="card-body">
+
+                    <!-- Artist -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Artist :</strong></div>
+                        <div class="col-md-9">
+                            {{ video.artist.name|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Title :</strong></div>
+                        <div class="col-md-9">
+                            {{ video.title|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Thumbnail :</strong></div>
+                        <div class="col-md-9">
+                            {% if video.thumbnail %}
+                                <img src="{{ video.thumbnail.url }}" width="150" class="img-thumbnail">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Video URL :</strong></div>
+                        <div class="col-md-9">
+                            {% if video.url %}
+                                <a href="{{ video.url }}" target="_blank" class="badge bg-success">
+                                    View
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Expiry Date -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Duration :</strong></div>
+                        <div class="col-md-9">
+                            {{ video.duration|default:"-" }}
+                        </div>
+                    </div>
+
+                    <!-- Created -->
+                    <div class="row mb-3">
+                        <div class="col-md-3"><strong>Created At :</strong></div>
+                        <div class="col-md-9">
+                            {{ video.created_at|date:"d/m/Y, H:i:s" }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

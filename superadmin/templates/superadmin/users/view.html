@@ -1,0 +1,222 @@
+{% extends "master.html" %}
+{% load static %}
+{% load custom_tags %}
+
+{% block css %}
+<style>
+    section.main-quiz-control .inr-quiz-control {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .user-profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #eee;
+    }
+
+    .details-row {
+        padding: 10px 0;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .details-row strong {
+        color: #444;
+    }
+</style>
+{% endblock css %}
+
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <section class="main-quiz-control explanation">
+
+        <div class="inr-quiz-control mt-4">
+
+            <!-- PAGE HEADER -->
+
+            <div class="row">
+                <div class="col-12">
+
+                    <div class="page-title-box">
+
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item">
+                                    <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                                </li>
+
+                                <li class="breadcrumb-item">
+                                    <a href="{% url 'admin-users' %}">Users</a>
+                                </li>
+
+                                <li class="breadcrumb-item active">
+                                    User Details
+                                </li>
+                            </ol>
+                        </div>
+
+                        <h4 class="page-title">User Details</h4>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- USER CARD -->
+
+            <div class="row">
+                <div class="col-12">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+
+                            <!-- PROFILE IMAGE -->
+
+                            <div class="text-center mb-4">
+                                
+                                {% if user_details.image %}
+                                <img src="{{ user_details.image.url }}" class="user-profile-img">
+                                {% else %}
+                                <img src="{% static 'assets/theme/images/users/avatar-1.jpg' %}" class="user-profile-img">
+                                {% endif %}
+
+                                <h4 class="mt-2">{{ user_details.username }}</h4>
+
+                            </div>
+
+
+                            <!-- DETAILS -->
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Name</strong></div>
+                                <div class="col-md-8">{{ user_details.name|default:"-" }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Username</strong></div>
+                                <div class="col-md-8">{{ user_details.username|default:"-" }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Email</strong></div>
+                                <div class="col-md-8">{{ user_details.email }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Gender</strong></div>
+                                <div class="col-md-8">{{ user_details.gender|capfirst }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>DOB</strong></div>
+                                <div class="col-md-8">{{ user_details.dob }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Email Verified</strong></div>
+                                <div class="col-md-8">
+                                    {% if user_details.email_verified %} Yes {% else %} No {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Device Type</strong></div>
+                                <div class="col-md-8">
+                                    {{ user_details.device_type|default:"-"|capfirst }}
+                                </div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Account Active</strong></div>
+                                <div class="col-md-8">
+                                    {% if user_details.is_active %} Yes {% else %} No {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Date Joined</strong></div>
+                                <div class="col-md-8">{{ user_details.date_joined }}</div>
+                            </div>
+
+                            <div class="details-row row">
+                                <div class="col-md-4"><strong>Last Login</strong></div>
+                                <div class="col-md-8">{{ user_details.last_login }}</div>
+                            </div>
+
+                            <div class="row mt-5 align-items-center justify-content-center">
+                                <!-- Row 1: 3 cards -->
+                                <div class="col-md-2">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="text-muted mb-1">Input Tokens</h5>
+                                            <h3 class="text-primary">{{ token_summary.total_input|default:"0" }}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="text-muted mb-1">Output Tokens</h5>
+                                            <h3 class="text-success">{{ token_summary.total_output|default:"0" }}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="text-muted mb-1">Total Tokens</h5>
+                                            <h3 class="text-warning">
+                                                {% with total=token_summary.total_input|add:token_summary.total_output %}
+                                                    {{ total|default:"0" }}
+                                                {% endwith %}
+                                            </h3>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: 2 cards centered -->
+                                <div class="col-md-2">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="text-muted mb-1">Total Messages</h5>
+                                            <h3 class="text-info">{{ total_messages }}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="text-muted mb-1">Last Usage</h5>
+                                            <small class="text-secondary">{{ last_usage_time|default:"-" }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'assets/quiz/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/toastr/toastr.min.js' %}"></script>
+{% endblock js %}

@@ -1,0 +1,200 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block css %}
+<style>
+    .song-image {
+        width: 140px;
+        height: 140px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    section.main-quiz-control .inr-quiz-control {
+        max-width: 1200px;
+        margin: auto;
+    }
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <section class="main-quiz-control explanation">
+
+        <div class="inr-quiz-control">
+
+            <div class="main-quiz-back mcq-exp">
+
+                <!-- PAGE TITLE -->
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="page-title-box">
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item">
+                                        <a href="{% url 'admin-dashboard' %}">Dashboard</a>
+                                    </li>
+
+                                    <li class="breadcrumb-item">
+                                        <a href="{% url 'admin-songs' %}">Songs</a>
+                                    </li>
+
+                                    <li class="breadcrumb-item active">
+                                        Song Details
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <h4 class="page-title">Song Details</h4>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="card">
+                            <div class="card-body">
+
+
+                                <!-- Title -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Title :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.title|default:"-" }}
+                                    </div>
+                                </div>
+
+
+                                <!-- Artist -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Artist :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.artist.name|default:"-" }}
+                                    </div>
+                                </div>
+
+
+                                <!-- Album -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Album :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.album|default:"-" }}
+                                    </div>
+                                </div>
+
+
+                                <!-- Release Date -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Release Date :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.release_date|date:"d M Y"|default:"-" }}
+                                    </div>
+                                </div>
+
+
+                                <!-- Streaming Links -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Streaming Links :</strong></div>
+
+                                    <div class="col-md-8">
+
+                                        {% if song_details.streaming_links %}
+
+                                        <ul class="list-unstyled mb-0">
+
+                                            {% for link in song_details.streaming_links %}
+                                            <li>
+                                                <a href="{{ link }}" target="_blank">
+                                                    {{ link }}
+                                                </a>
+                                            </li>
+                                            {% endfor %}
+
+                                        </ul>
+
+                                        {% else %}
+                                        -
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+
+
+                                <!-- Description -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Description :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.description|default:"-" }}
+                                    </div>
+                                </div>
+
+                                <!-- Audio File -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Audio File :</strong></div>
+
+                                    <div class="col-md-8">
+
+                                        {% if song_details.file %}
+                                            <a href="{{ song_details.file.url }}" target="_blank" class="btn btn-primary">
+                                                ▶ Play / Download Song
+                                            </a>
+                                        {% else %}
+                                            -
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+
+
+                                <!-- Image -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Image :</strong></div>
+
+                                    <div class="col-md-8">
+
+                                        {% if song_details.image %}
+                                        <img src="{{ song_details.image.url }}" class="song-image">
+                                        {% else %}
+                                        -
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+
+
+                                <!-- Created At -->
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Created At :</strong></div>
+                                    <div class="col-md-8">
+                                        {{ song_details.created_at|date:"d/m/Y, H:i:s"}}
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'assets/quiz/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/toastr/toastr.min.js' %}"></script>
+{% endblock js %}

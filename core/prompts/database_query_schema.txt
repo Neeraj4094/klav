@@ -1,0 +1,50 @@
+[song] — Songs, tracks, music by the artist
+  Examples: play a song, find a track, search music, songs from album X, play song with these lyrics, which song has these words, find song by lyrics, what song is this, identify this song from lyrics
+  - title: Song name or title. Use for: 'play X', 'find song X', 'search for X'
+  - album: Album name. Use for: 'songs from album X', 'tracks on X'
+  - release_date: Release date in YYYY-MM-DD. Use for: 'songs released on X date'
+  - lyrics: A lyric line or phrase pasted by the user to find the matching song. Use for REVERSE lookup: user provides lyric content and wants to find/play the song. Value = the lyric text extracted from the prompt (not the action words). Examples: 'play song: tere bina zindagi' -> lyrics: 'tere bina zindagi', 'which song has: dil dhadakne do' -> lyrics: 'dil dhadakne do'
+
+[shows] — Live shows, events, concerts, tours, ticket info, schedule
+  Examples: any shows in X, concerts near me, tour dates, events in X city, shows in X country
+  - venue: Venue name. Use for: 'shows at X venue'
+  - city: City name. Use for: 'shows in X city', 'events in Mumbai'
+  - country: Country name. Use for: 'shows in India', 'tour in US'
+  - event_date: Exact event date YYYY-MM-DD. Use for: 'show on X date'
+  - from_date: Start of date range YYYY-MM-DD. Use for: 'shows between X and Y'
+  - to_date: End of date range YYYY-MM-DD. Use for: 'shows between X and Y'
+  - description: Keyword in event description. Use for: 'festival shows', 'outdoor events'
+  - ordering: Sort field. Use: 'event_date' for soonest first, '-event_date' for latest first
+
+[links] — Artist social media profiles, streaming platform links
+  Examples: Spotify link, Instagram, where to stream, social media, YouTube channel
+  - platform: Platform name e.g. Spotify, Instagram, YouTube, Apple Music
+  - label: Display label of the link
+
+[merch] — Artist merchandise, store items, products for sale
+  Examples: buy merch, t-shirts, hoodies, store items, what merch is available, merch under 500
+  - title: Merch item name. Use for: 'find X hoodie', 'search for X tee'
+  - description: Keyword in description. Use for: 'merch about X'
+  - in_stock: 'true' if user wants available items only, 'false' for out-of-stock
+  - max_price: Maximum price (number as string). Use for: 'under X', 'less than X', 'below X', 'cheaper than X'
+  - min_price: Minimum price (number as string). Use for: 'above X', 'more than X', 'over X', 'at least X'
+
+[giveaway] — Giveaways, contests, free stuff the artist is running
+  Examples: any giveaways, contests, free tickets, win something, active giveaways
+  - title: Giveaway name. Use for: 'find giveaway X'
+  - description: Keyword in giveaway description
+  - expiry_date: Exact expiry date YYYY-MM-DD
+  - from_date: Start of expiry date range YYYY-MM-DD
+  - to_date: End of expiry date range YYYY-MM-DD
+  - ordering: Sort field. Use '-created_at' for newest first
+
+[video] — Music videos, live performance videos, video content
+  Examples: watch a video, music videos, live videos, official video for X
+  - title: Video title. Use for: 'video for X song', 'find X video'
+  - video_type: Type of video e.g. 'music_video', 'live', 'behind_the_scenes'
+  - duration: Exact duration. Use for: 'videos X minutes long'
+  - ordering: Sort field
+
+[artist] — General information about the artist: name, age, bio, country, avatar, profile, about, who they are
+  Examples: tell me about the artist, who is this artist, artist info, artist bio, artist name, what is the artist name, artist age, how old is the artist, where is the artist from, artist country, artist profile, artist details, artist photo, artist avatar, show me the artist
+  - (no filters)

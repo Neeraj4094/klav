@@ -1,0 +1,114 @@
+{% extends "master.html" %}
+{% load static %}
+{% block css %}
+<link href="{% static 'assets/theme/css/plugins/datatables/bootstrap5.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/theme/css/plugins/datatables/responsive.bootstrap5.min.css' %}" rel="stylesheet"
+   type="text/css" />
+<style>
+   .for-uploading input {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+   }
+
+   div#import-questions-modal .modal-body {
+      padding: 30px 0 50px;
+   }
+
+   .for-uploading i {
+      font-size: 132px;
+      line-height: normal;
+   }
+
+   .for-uploading {
+      position: relative;
+      z-index: 1;
+   }
+
+   .lable-for h3 {
+      margin: 0;
+      text-align: center;
+      text-transform: uppercase;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #fff;
+   }
+
+   .for-upload-btn button {
+      padding: 10px 40px !important;
+      width: 150px;
+      border-radius: 5px !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+   }
+</style>
+{% endblock css %}
+{% block content %}
+<div class="container-fluid">
+   <!-- start page title -->
+   <div class="row">
+      <div class="col-12">
+         <div class="page-title-box">
+            <div class="page-title-right">
+               <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="{% url 'admin-dashboard' %}">Dashboard</a></li>
+                  <li class="breadcrumb-item active">Artists Personal Details</li>
+               </ol>
+            </div>
+            <h4 class="page-title">Artists Personal Details</h4>
+         </div>
+      </div>
+   </div>
+
+   <div class="row mb-2">
+      <div class="col-xl-12">
+         <div class="text-xl-end mt-xl-0 mt-2">
+            <a href="{% url 'admin-artist-personal-info-create' %}" class="btn btn-primary mb-2 me-2">
+            <i class="mdi mdi-web"></i> Add
+            </a>
+         </div>
+      </div>
+   </div>
+
+   <!-- end page title -->
+   <div class="row">
+      <div class="col-12">
+         <div class="card">
+            <div class="card-body">
+               <table class="table dt-responsive nowrap w-100" id="admin-artist-personal-info-list">
+                  <thead class="table-light">
+                     <tr>
+                           <th></th>
+                           <th>Name</th>
+                           <th>Details</th>
+                           <th>Last Updated</th>
+                           <th style="width: 125px;">Action</th>
+                     </tr>
+                  </thead>
+                  <tbody></tbody>
+               </table>
+            </div>
+            <!-- end card-body-->
+         </div>
+         <!-- end card-->
+      </div>
+      <!-- end col -->
+   </div>
+   <!-- end row -->
+</div>
+
+
+{% endblock content %}
+{% block js %}
+<!-- Datatables js -->
+<script src="{% static 'assets/theme/js/plugins/datatables/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/datatables/bootstrap5.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/datatables/responsive.min.js' %}"></script>
+<script src="{% static 'assets/theme/js/plugins/datatables/responsive.bootstrap5.min.js' %}"></script>
+<script>
+   const admin_personal_info_list = "{% url 'admin-artist-personal-info-list' %}";
+</script>
+<script src="{% static 'assets/admin/js/artist_personal_info/index.js' %}"></script>
+{% endblock js %}
